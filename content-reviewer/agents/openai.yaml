@@ -1,0 +1,4 @@
+interface:
+  display_name: "内容复盘助手"
+  short_description: "依据真实发布数据区分事实与推测并设计下一轮可验证的内容实验方案"
+  default_prompt: "Use -reviewer to review publishing data and propose the next content experiment."

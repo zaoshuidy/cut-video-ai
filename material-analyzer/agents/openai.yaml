@@ -1,0 +1,4 @@
+interface:
+  display_name: "素材分析器"
+  short_description: "分析本地视频与图片并生成可审计可检索的结构化素材元数据记录"
+  default_prompt: "Use -analyzer to inspect local media and produce metadata JSON."
