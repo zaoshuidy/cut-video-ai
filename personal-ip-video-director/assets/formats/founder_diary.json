@@ -1,0 +1,1 @@
+{"id":"founder_diary","version":"1.0","default_duration_range_sec":[60,90],"beats":["hook","current_problem","what_happened","my_action","what_changed","unresolved_question","next_step"],"evidence_priority":["real_action","screen_recording","existing_b_roll","hyperframes"],"review_mode":"single"}

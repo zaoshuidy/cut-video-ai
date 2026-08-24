@@ -1,0 +1,141 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://creator-os.local/schemas/edit-plan.schema.json",
+  "title": "Creator OS Edit Plan",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "project", "story", "timeline", "visual_events", "asset_requests", "audio", "captions", "render"],
+  "properties": {
+    "version": {"const": "1.0"},
+    "project": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "format", "duration_target_sec", "aspect_ratio", "fps", "canonical_editor", "review_mode"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "format": {"enum": ["founder_diary", "tool_review", "project_review", "tutorial", "failure_story", "opinion"]},
+        "duration_target_sec": {"type": "number", "exclusiveMinimum": 0},
+        "aspect_ratio": {"enum": ["9:16", "16:9", "1:1"]},
+        "fps": {"enum": [24, 25, 30, 50, 60]},
+        "canonical_editor": {"enum": ["openedit", "chatcut"]},
+        "review_mode": {"enum": ["single", "double"]}
+      }
+    },
+    "story": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["hook", "core_conflict", "payoff", "ending"],
+      "properties": {
+        "hook": {"type": "string", "minLength": 1},
+        "core_conflict": {"type": "string", "minLength": 1},
+        "payoff": {"type": "string", "minLength": 1},
+        "ending": {"type": "string", "minLength": 1}
+      }
+    },
+    "timeline": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "type", "track", "source", "source_in_sec", "source_out_sec", "timeline_start_sec", "purpose"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^S[0-9]{3,}$"},
+          "type": {"enum": ["a_roll", "b_roll", "screen", "photo", "illustration", "generated_visual", "audio"]},
+          "track": {"type": "string", "pattern": "^[VA][0-9]+$"},
+          "source": {
+            "type": "object",
+            "additionalProperties": false,
+            "minProperties": 1,
+            "maxProperties": 1,
+            "properties": {
+              "asset_id": {"type": "string", "minLength": 1},
+              "path": {"type": "string", "minLength": 1},
+              "request_id": {"type": "string", "minLength": 1}
+            }
+          },
+          "source_in_sec": {"type": "number", "minimum": 0},
+          "source_out_sec": {"type": "number", "exclusiveMinimum": 0},
+          "timeline_start_sec": {"type": "number", "minimum": 0},
+          "purpose": {"type": "string", "minLength": 1},
+          "notes": {"type": "string"}
+        }
+      }
+    },
+    "visual_events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "segment_id", "type", "offset_sec", "duration_sec", "props"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^V[0-9]{3,}$"},
+          "segment_id": {"type": "string", "pattern": "^S[0-9]{3,}$"},
+          "type": {"enum": ["hyperframes", "caption", "lower_third", "transition", "provider_asset"]},
+          "template": {"type": "string", "minLength": 1},
+          "offset_sec": {"type": "number", "minimum": 0},
+          "duration_sec": {"type": "number", "exclusiveMinimum": 0},
+          "props": {"type": "object"}
+        }
+      }
+    },
+    "asset_requests": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "kind", "provider", "required", "cache_key", "brief"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^R[0-9]{3,}$"},
+          "kind": {"enum": ["image", "video", "voice", "music", "sound", "motion_graphic", "existing_asset"]},
+          "provider": {"enum": ["existing_assets", "hyperframes", "chatcut", "image_api", "voice", "openedit"]},
+          "required": {"type": "boolean"},
+          "cache_key": {"type": "string", "minLength": 1},
+          "brief": {"type": "string", "minLength": 1},
+          "fallback_providers": {
+            "type": "array",
+            "items": {"type": "string", "minLength": 1},
+            "uniqueItems": true
+          }
+        }
+      }
+    },
+    "audio": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["target_lufs", "true_peak_dbtp", "voice_provider_order", "voice_clone_consent"],
+      "properties": {
+        "voice_asset_id": {"type": ["string", "null"]},
+        "target_lufs": {"type": "number", "maximum": 0},
+        "true_peak_dbtp": {"type": "number", "maximum": 0},
+        "voice_provider_order": {
+          "type": "array",
+          "const": ["existing_audio", "cosyvoice", "voxcpm", "chatcut"]
+        },
+        "voice_clone_consent": {"type": "boolean"}
+      }
+    },
+    "captions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["enabled", "source", "template", "safe_margin_px"],
+      "properties": {
+        "enabled": {"type": "boolean"},
+        "source": {"enum": ["word_aligned_transcript", "manual", "none"]},
+        "template": {"type": "string", "minLength": 1},
+        "safe_margin_px": {"type": "integer", "minimum": 0}
+      }
+    },
+    "render": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rough_mode", "patch_mode", "final_mode", "max_full_quality_renders"],
+      "properties": {
+        "rough_mode": {"const": "proxy"},
+        "patch_mode": {"const": "preview-chunks"},
+        "final_mode": {"const": "final"},
+        "max_full_quality_renders": {"const": 1}
+      }
+    }
+  }
+}

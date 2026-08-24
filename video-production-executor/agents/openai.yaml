@@ -1,0 +1,4 @@
+interface:
+  display_name: "Video Production Executor"
+  short_description: "Build and patch one editable video timeline"
+  default_prompt: "Use $video-production-executor to validate an edit plan, build one canonical timeline, run QA, and apply local review patches."

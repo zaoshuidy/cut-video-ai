@@ -1,0 +1,1 @@
+{"id":"failure_story","version":"1.0","default_duration_range_sec":[60,90],"beats":["unexpected_failure","what_i_expected","what_happened","evidence","correction","still_unknown"],"evidence_priority":["failure_artifact","real_reaction","revision_record","hyperframes"],"review_mode":"single"}

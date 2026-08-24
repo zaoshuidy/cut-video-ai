@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://creator-os.local/schemas/pipeline-metrics.schema.json",
+  "title": "Creator OS Pipeline Metrics",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "project_id", "timings_sec", "counts"],
+  "properties": {
+    "version": {"const": "1.0"},
+    "project_id": {"type": "string", "minLength": 1},
+    "timings_sec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["planning_time", "asset_analysis_time", "a_roll_time", "mg_time", "broll_time", "image_generation_time", "audio_time", "proxy_render_time", "qa_time", "user_revision_time", "final_render_time", "total_time"],
+      "properties": {
+        "planning_time": {"type": ["number", "null"], "minimum": 0},
+        "asset_analysis_time": {"type": ["number", "null"], "minimum": 0},
+        "a_roll_time": {"type": ["number", "null"], "minimum": 0},
+        "mg_time": {"type": ["number", "null"], "minimum": 0},
+        "broll_time": {"type": ["number", "null"], "minimum": 0},
+        "image_generation_time": {"type": ["number", "null"], "minimum": 0},
+        "audio_time": {"type": ["number", "null"], "minimum": 0},
+        "proxy_render_time": {"type": ["number", "null"], "minimum": 0},
+        "qa_time": {"type": ["number", "null"], "minimum": 0},
+        "user_revision_time": {"type": ["number", "null"], "minimum": 0},
+        "final_render_time": {"type": ["number", "null"], "minimum": 0},
+        "total_time": {"type": ["number", "null"], "minimum": 0}
+      }
+    },
+    "counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["llm_calls", "tool_calls", "full_render_count", "proxy_render_count", "image_generation_count", "generated_asset_reuse", "timeline_rebuild_count", "patch_count", "planning_count", "major_review_count"],
+      "properties": {
+        "llm_calls": {"type": ["integer", "null"], "minimum": 0},
+        "tool_calls": {"type": ["integer", "null"], "minimum": 0},
+        "full_render_count": {"type": ["integer", "null"], "minimum": 0},
+        "proxy_render_count": {"type": ["integer", "null"], "minimum": 0},
+        "image_generation_count": {"type": ["integer", "null"], "minimum": 0},
+        "generated_asset_reuse": {"type": ["integer", "null"], "minimum": 0},
+        "timeline_rebuild_count": {"type": ["integer", "null"], "minimum": 0},
+        "patch_count": {"type": ["integer", "null"], "minimum": 0},
+        "planning_count": {"type": ["integer", "null"], "minimum": 0},
+        "major_review_count": {"type": ["integer", "null"], "minimum": 0}
+      }
+    }
+  }
+}

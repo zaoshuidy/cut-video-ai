@@ -1,0 +1,4 @@
+interface:
+  display_name: "Personal IP Video Director"
+  short_description: "Plan one complete personal IP video"
+  default_prompt: "Use $personal-ip-video-director to create one full plan and a validated edit_plan.json before any timeline work."

@@ -1,0 +1,1 @@
+{"id":"opinion","version":"1.0","default_duration_range_sec":[60,90],"beats":["specific_claim","lived_context","evidence","counterpoint","qualified_position","open_question"],"evidence_priority":["real_experience","project_record","screen_recording","minimal_hyperframes"],"review_mode":"single"}

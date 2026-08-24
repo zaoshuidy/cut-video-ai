@@ -1,0 +1,1 @@
+{"id":"tutorial","version":"1.0","default_duration_range_sec":[60,90],"beats":["outcome_preview","starting_point","step_one","step_two","verification","common_failure","result"],"evidence_priority":["screen_recording","real_output","close_up","hyperframes"],"review_mode":"single"}

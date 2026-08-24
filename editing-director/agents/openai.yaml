@@ -1,4 +1,0 @@
-interface:
-  display_name: "剪辑导演"
-  short_description: "把旁白和真实素材映射为纪录片式节奏镜头字幕环境声与剪辑方案"
-  default_prompt: "Use -director to turn a script and shot list into a documentary editing plan."
