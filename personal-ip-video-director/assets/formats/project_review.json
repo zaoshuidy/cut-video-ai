@@ -1,0 +1,1 @@
+{"id":"project_review","version":"1.0","default_duration_range_sec":[60,90],"beats":["goal","starting_state","key_decision","build_evidence","result","what_failed","next_iteration"],"evidence_priority":["project_artifact","screen_recording","real_action","hyperframes"],"review_mode":"single"}

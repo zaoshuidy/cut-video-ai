@@ -1,0 +1,1 @@
+{"id":"tool_review","version":"1.0","default_duration_range_sec":[60,90],"beats":["real_problem","test_setup","tool_action","observed_result","limitation","who_should_use_it"],"evidence_priority":["screen_recording","real_reaction","before_after","hyperframes"],"review_mode":"single"}

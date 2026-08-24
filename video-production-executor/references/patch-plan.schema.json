@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://creator-os.local/schemas/patch-plan.schema.json",
+  "title": "Creator OS Patch Plan",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "project_id", "base_edit_plan_version", "rebuild_all", "patches"],
+  "properties": {
+    "version": {"const": "1.0"},
+    "project_id": {"type": "string", "minLength": 1},
+    "base_edit_plan_version": {"type": "string", "minLength": 1},
+    "rebuild_all": {"type": "boolean"},
+    "patches": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "range_sec", "target", "action", "instruction"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^P[0-9]{3,}$"},
+          "range_sec": {
+            "type": "array",
+            "prefixItems": [
+              {"type": "number", "minimum": 0},
+              {"type": "number", "exclusiveMinimum": 0}
+            ],
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "target": {"enum": ["timeline", "a_roll", "b_roll", "captions", "audio", "motion_graphic"]},
+          "action": {"enum": ["tighten", "replace", "reposition", "trim", "remove", "gain", "caption_text", "regenerate", "rebuild"]},
+          "instruction": {"type": "string", "minLength": 1},
+          "replacement": {"type": ["object", "null"]}
+        }
+      }
+    }
+  }
+}

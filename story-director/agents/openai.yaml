@@ -1,4 +1,0 @@
-interface:
-  display_name: "故事导演"
-  short_description: "根据真实行动与现有素材生成纪录片式短视频故事结构和逐句镜头清单"
-  default_prompt: "Use -director to create a documentary-style Hook, story arc, voice-over, and shot list."
